@@ -1,7 +1,9 @@
-# SchemaBounce plugins for Claude Code
+# SchemaBounce plugins for Claude Code and Codex
 
-The SchemaBounce plugin marketplace. Add it once, then install plugins by
-name and receive releases with `claude plugin update`.
+The SchemaBounce plugin marketplace. Add it once in your coding agent, then
+install the pinned SchemaBounce agent kit.
+
+## Claude Code
 
 ```
 /plugin marketplace add SchemaBounce/claude-plugins
@@ -9,6 +11,21 @@ name and receive releases with `claude plugin update`.
 ```
 
 Or both in one command from a shell: `claude plugin install schemabounce --marketplace SchemaBounce/claude-plugins`.
+
+## Codex
+
+After the kit's `schemabounce--v0.4.3` release is published, use Codex's own
+plugin commands:
+
+```
+codex plugin marketplace add SchemaBounce/claude-plugins
+codex plugin add schemabounce@schemabounce
+```
+
+Sign in to the SchemaBounce MCP when prompted. The Codex package includes the
+decision and goal skills and the hosted MCP OAuth connection. It does not load
+the Claude-only pre-edit hook. The kit's decision skill calls `sb_decision`
+before governed changes.
 
 No GitHub SSH key is needed: the entry points at the plugin repository by
 HTTPS URL, so installs and updates clone over HTTPS. On a machine without an
@@ -19,7 +36,7 @@ SSH key, add the marketplace by URL as well:
 
 | Install id | What it does | Source |
 |---|---|---|
-| `schemabounce@schemabounce` | Finds the SchemaBounce decision records that govern the files you are changing, cites them, and proposes new ones without ratifying. A skill, a pre-edit hook and the hosted SchemaBounce MCP. | [SchemaBounce/schemabounce-agent-kit](https://github.com/SchemaBounce/schemabounce-agent-kit), pinned to a release tag |
+| `schemabounce@schemabounce` | Finds governing decisions, cites them, proposes new ones without ratifying, and tracks outcome goals. Claude gets a pre-edit hook; Codex calls context through the skill. Both use the hosted MCP. | [SchemaBounce/schemabounce-agent-kit](https://github.com/SchemaBounce/schemabounce-agent-kit), pinned to a release tag |
 
 Each entry points at a release tag of the plugin's own repository, so what
 you install is a reviewed release, never a branch head. The plugin
@@ -62,7 +79,7 @@ loads the kit from a platform pin instead.
 
 ## Releases
 
-A plugin release is a version bump in its `plugin.json`, an immutable git tag
+A plugin release is a version bump in its manifests, an immutable git tag
 `<plugin>--v<version>` on the plugin repository, and a GitHub release there
 with a zip of the plugin folder and its sha256. This catalog moves an entry's
 `ref` to the new tag. Users on auto-update receive it; others run
@@ -70,7 +87,7 @@ with a zip of the plugin folder and its sha256. This catalog moves an entry's
 
 ## Security
 
-This repository is a catalog: one JSON file and this README, no code. Every
+This repository is a catalog: marketplace JSON and this README, no code. Every
 plugin it lists carries its own README that says what it runs, sends and
 fetches, and its own license. The hosted SchemaBounce MCP needs each person's
 own sign-in; nothing here holds a credential.

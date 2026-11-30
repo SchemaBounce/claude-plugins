@@ -92,6 +92,18 @@ plugin it lists carries its own README that says what it runs, sends and
 fetches, and its own license. The hosted SchemaBounce MCP needs each person's
 own sign-in; nothing here holds a credential.
 
+## Where SchemaBounce is listed
+
+[![SchemaBounce MCP connector](https://glama.ai/mcp/connectors/com.schemabounce/platform/badges/score.svg)](https://glama.ai/mcp/connectors/com.schemabounce/platform)
+
+The hosted SchemaBounce MCP server (`https://mcp.schemabounce.com/mcp`) is in the
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.schemabounce/platform)
+as `com.schemabounce/platform`, and on
+[Glama](https://glama.ai/mcp/connectors/com.schemabounce/platform),
+[MCP.so](https://mcp.so/servers/schemabounce) and
+[MCP Market](https://mcpmarket.com/server/schemabounce). Setup, auth and the
+full list: [SchemaBounce in the MCP Registry](https://schemabounce.com/docs/integrations/mcp-registry).
+
 ## License
 
 Apache-2.0. Each listed plugin carries its own license.
